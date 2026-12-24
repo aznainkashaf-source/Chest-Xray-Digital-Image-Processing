@@ -1,0 +1,4 @@
+JPEG Quality,MSE,PSNR (dB),Original Size (Bytes),Compressed Size (Bytes),Compression Ratio
+95,1.705,45.81,50176,16027,3.13
+50,13.064,36.97,50176,4625,10.85
+20,28.931,33.52,50176,2732,18.37
