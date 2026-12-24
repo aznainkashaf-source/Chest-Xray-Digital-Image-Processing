@@ -7,5 +7,3 @@ scikit-image
 scikit-learn
 joblib
 pillow
-seaborn
-plotly
