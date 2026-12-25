@@ -9,9 +9,9 @@ import matplotlib.pyplot as plt
 from PIL import Image
 from skimage.feature import graycomatrix, graycoprops
 
-# ------------------------------------------------------------
+# ============================================================
 # X-RAY INTELLIGENCE | DSC4019 DIGITAL IMAGE PROCESSING
-# ------------------------------------------------------------
+# ============================================================
 
 st.set_page_config(
     page_title="X-Ray Intelligence | Medical Imaging Lab",
@@ -47,152 +47,142 @@ PAGES = [
     "Dataset Explorer"
 ]
 
-# ------------------------------------------------------------
-# PAGE INFORMATION
-# ------------------------------------------------------------
+# ============================================================
+# PAGE INFORMATION AND MEDICAL IMAGES
+# ============================================================
 
 PAGE_INFO = {
     "Overview": (
         "MEDICAL IMAGING PLATFORM",
         "A clearer view of every pixel.",
         "A complete digital image processing journey — from the original chest radiograph to image analysis and machine-learning output.",
-        "linear-gradient(120deg,#101b3d 0%,#3156a6 55%,#47c6c7 100%)",
-        "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=1500"
+        "linear-gradient(120deg,#17372b,#315b45,#718e76)",
+        "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=1200"
     ),
 
     "Image Processing": (
         "IMAGE PREPARATION",
         "Prepare the image. Reveal the detail.",
         "Explore grayscale conversion, resizing, normalization, denoising and contrast-limited enhancement.",
-        "linear-gradient(120deg,#102b46,#167d91,#45c6b5)",
-        "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?w=1500"
+        "linear-gradient(120deg,#193b32,#376b59,#819f88)",
+        "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?w=1200"
     ),
 
     "Enhancement": (
         "IMAGE ENHANCEMENT",
         "Bring hidden structures into focus.",
         "Compare smoothing, histogram equalization and sharpening techniques on a chest X-ray.",
-        "linear-gradient(120deg,#35205f,#8a4fa8,#ee8ca7)",
-        "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1500"
+        "linear-gradient(120deg,#304638,#55745b,#9eb49a)",
+        "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200"
     ),
 
     "Frequency Lab": (
         "FREQUENCY DOMAIN",
         "See beyond the visible image.",
         "Inspect the Fourier spectrum and experiment with low-pass and high-pass filtering.",
-        "linear-gradient(120deg,#142c48,#386c9b,#8ad1d1)",
-        "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=1500"
+        "linear-gradient(120deg,#183d3b,#397568,#8eb6a4)",
+        "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=1200"
     ),
 
     "Segmentation": (
         "IMAGE SEGMENTATION",
         "Separate signal from background.",
         "Explore thresholding, edge detection, contours and morphological operations.",
-        "linear-gradient(120deg,#42204f,#a34d85,#f2a6a1)",
-        "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=1500"
+        "linear-gradient(120deg,#354b3a,#66836a,#a8baa1)",
+        "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=1200"
     ),
 
     "Feature Studio": (
         "FEATURE EXTRACTION",
         "Turn image patterns into measurable data.",
         "Extract intensity, GLCM texture, shape and edge descriptors from an uploaded image.",
-        "linear-gradient(120deg,#123d3b,#258c83,#b1d879)",
-        "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1500"
+        "linear-gradient(120deg,#1d493b,#47795c,#a2bd91)",
+        "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200"
     ),
 
     "AI Classification": (
         "MACHINE LEARNING",
         "A model-assisted view of the X-ray.",
         "Use the saved project classifier to produce an educational NORMAL or PNEUMONIA class output.",
-        "linear-gradient(120deg,#1e2455,#6254b5,#b2a6f5)",
-        "https://images.unsplash.com/photo-1584515933487-779824d29309?w=1500"
+        "linear-gradient(120deg,#203e35,#426c56,#91a88b)",
+        "https://images.unsplash.com/photo-1584515933487-779824d29309?w=1200"
     ),
 
     "Model Evaluation": (
         "MODEL PERFORMANCE",
         "Measure. Compare. Understand.",
         "Review validation comparisons, final test metrics and saved evaluation plots.",
-        "linear-gradient(120deg,#18364a,#287d9a,#80c9d2)",
-        "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1500"
+        "linear-gradient(120deg,#21463e,#497b6b,#9abca8)",
+        "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200"
     ),
 
     "Dataset Explorer": (
         "DATASET INTELLIGENCE",
         "Understand the data behind the model.",
         "Inspect dataset-level features, class distributions and project summary outputs.",
-        "linear-gradient(120deg,#3c2945,#8a5c78,#e5b3a6)",
-        "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=1500"
+        "linear-gradient(120deg,#304839,#658269,#b5c4a9)",
+        "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=1200"
     )
 }
 
 
-# ------------------------------------------------------------
+# ============================================================
 # COMPLETE WEBSITE DESIGN
-# ------------------------------------------------------------
+# ============================================================
 
 def apply_style(page):
 
     info = PAGE_INFO[page]
-
-    accent = {
-        "Overview": "#47c6c7",
-        "Image Processing": "#45c6b5",
-        "Enhancement": "#ee8ca7",
-        "Frequency Lab": "#8ad1d1",
-        "Segmentation": "#f2a6a1",
-        "Feature Studio": "#b1d879",
-        "AI Classification": "#b2a6f5",
-        "Model Evaluation": "#80c9d2",
-        "Dataset Explorer": "#e5b3a6"
-    }[page]
 
     st.markdown(f"""
     <style>
 
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 
-    /* ==========================================
-       GLOBAL TYPOGRAPHY
-       ========================================== */
-
     html, body, [class*="css"] {{
         font-family: 'DM Sans', sans-serif;
     }}
 
-    /* ==========================================
-       METALLIC SILVER MAIN BACKGROUND
-       ========================================== */
+    /* MAIN BACKGROUND */
 
     .stApp {{
         background:
-            radial-gradient(
-                ellipse at 12% 8%,
-                rgba(255,255,255,0.98),
-                transparent 42%
-            ),
-            radial-gradient(
-                ellipse at 88% 90%,
-                rgba(198,211,218,0.55),
-                transparent 45%
-            ),
-            linear-gradient(
-                135deg,
-                #edf1f3 0%,
-                #dce3e7 35%,
-                #f7f8f8 68%,
-                #e0e6e9 100%
-            );
+            radial-gradient(ellipse at 10% 5%,
+                rgba(255,255,255,.95), transparent 40%),
+            radial-gradient(ellipse at 90% 90%,
+                rgba(199,218,200,.35), transparent 42%),
+            linear-gradient(135deg,
+                #f4f6f1 0%,
+                #e9efe7 45%,
+                #f7f8f4 100%);
     }}
 
     .block-container {{
         max-width: 1500px;
-        padding-top: 1.2rem;
+        padding-top: 1.3rem;
         padding-bottom: 3rem;
+        position: relative;
+        z-index: 1;
     }}
 
-    /* ==========================================
-       LIGHT SAGE GREEN SIDEBAR
-       ========================================== */
+    /* FAINT X-RAY WATERMARK */
+
+    .stApp::before {{
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url(
+            "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?w=1000"
+        );
+        background-repeat: no-repeat;
+        background-position: right bottom;
+        background-size: 430px auto;
+        opacity: .035;
+        pointer-events: none;
+        z-index: 0;
+    }}
+
+    /* SAGE SIDEBAR */
 
     [data-testid="stSidebar"] {{
         background: #DCE8DC !important;
@@ -201,9 +191,9 @@ def apply_style(page):
     [data-testid="stSidebar"] > div:first-child {{
         background: linear-gradient(
             160deg,
-            #E8F0E6,
-            #DCE8DC,
-            #D1E0D2
+            #edf3e9 0%,
+            #dce8dc 55%,
+            #d0dfd1 100%
         ) !important;
     }}
 
@@ -217,33 +207,29 @@ def apply_style(page):
     }}
 
     [data-testid="stSidebar"] .brand-sub {{
-        color: #526B5B !important;
+        color: #526b5b !important;
     }}
 
     [data-testid="stSidebar"] [data-testid="stRadio"] label {{
         padding: 9px 11px;
-        border-radius: 10px;
-        transition: background 0.2s ease;
+        border-radius: 11px;
+        transition: all .2s ease;
     }}
 
     [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
-        background: #C7D9C8;
+        background: #c7d9c8;
     }}
 
     [data-testid="stSidebar"] [data-testid="stFileUploader"] {{
-        background: #F3F7F1 !important;
-        border: 1px solid #B9CCBA;
-        border-radius: 12px;
+        background: #f3f7f1 !important;
+        border: 1px solid #b9ccba;
+        border-radius: 13px;
         padding: 10px;
     }}
 
-    /* ==========================================
-       SIDEBAR BRANDING
-       ========================================== */
-
     .brand {{
         font-family: Manrope, sans-serif;
-        font-size: 23px;
+        font-size: 22px;
         font-weight: 800;
         letter-spacing: -.7px;
         color: #244333;
@@ -252,155 +238,174 @@ def apply_style(page):
 
     .brand-sub {{
         font-size: 10px;
-        letter-spacing: 2.2px;
-        color: #526B5B;
+        letter-spacing: 2px;
+        color: #526b5b;
         text-transform: uppercase;
-        margin: 2px 0 20px;
+        margin: 3px 0 20px;
     }}
 
-    /* ==========================================
-       HERO BANNER
-       ========================================== */
-
-    .topline {{
-        font-size: 10px;
-        letter-spacing: 2.7px;
-        font-weight: 700;
-        color: {accent};
-        margin: 0 0 9px;
-    }}
+    /* HERO BANNER */
 
     .hero {{
         background: {info[3]};
         border-radius: 25px;
-        padding: 35px 38px;
+        padding: 34px 38px;
         color: white;
-        min-height: 230px;
-        box-shadow: 0 18px 45px rgba(25,42,75,.16);
+        min-height: 255px;
+        box-shadow: 0 18px 42px rgba(28,65,45,.20);
         position: relative;
         overflow: hidden;
-        margin: 5px 0 23px;
+        margin: 5px 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
     }}
 
-    .hero:after {{
+    .hero::before {{
         content: "";
         position: absolute;
-        width: 310px;
-        height: 310px;
-        border: 1px solid rgba(255,255,255,.22);
+        width: 330px;
+        height: 330px;
+        border: 1px solid rgba(255,255,255,.18);
         border-radius: 50%;
-        right: -65px;
-        top: -115px;
+        right: 12%;
+        top: -190px;
         box-shadow:
-            0 0 0 35px rgba(255,255,255,.06),
-            0 0 0 75px rgba(255,255,255,.04);
+            0 0 0 35px rgba(255,255,255,.04),
+            0 0 0 75px rgba(255,255,255,.03);
     }}
 
-    .hero h1 {{
-        font-family: Manrope, sans-serif;
-        font-size: clamp(29px,4vw,46px);
-        line-height: 1.08;
-        letter-spacing: -1.7px;
-        margin: 0 0 12px;
-        max-width: 760px;
-        color: #fff;
+    .hero-content {{
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        min-width: 0;
     }}
 
-    .hero p {{
-        font-size: 15px;
-        line-height: 1.6;
-        max-width: 700px;
-        color: rgba(255,255,255,.9);
-        margin: 0;
+    .hero-image {{
+        position: relative;
+        z-index: 2;
+        width: 250px;
+        height: 185px;
+        object-fit: cover;
+        border-radius: 19px;
+        border: 2px solid rgba(255,255,255,.35);
+        box-shadow: 0 12px 30px rgba(0,0,0,.2);
+        flex-shrink: 0;
     }}
 
     .hero-tag {{
         display: inline-block;
         border: 1px solid rgba(255,255,255,.4);
+        background: rgba(255,255,255,.10);
         border-radius: 30px;
-        padding: 6px 11px;
+        padding: 6px 12px;
         font-size: 9px;
         letter-spacing: 2px;
         font-weight: 700;
         margin-bottom: 15px;
     }}
 
-    /* ==========================================
-       METALLIC GLASS CARDS
-       ========================================== */
+    .hero h1 {{
+        font-family: Manrope, sans-serif;
+        font-size: clamp(29px,4vw,44px);
+        line-height: 1.1;
+        letter-spacing: -1.5px;
+        margin: 0 0 12px;
+        color: #fff !important;
+    }}
+
+    .hero p {{
+        font-size: 14px;
+        line-height: 1.65;
+        max-width: 680px;
+        color: rgba(255,255,255,.91) !important;
+        margin: 0;
+    }}
+
+    /* GLASS CARDS */
 
     .glass-card {{
         background: linear-gradient(
             145deg,
             #ffffff 0%,
-            #f3f6f7 48%,
-            #e6ecef 100%
+            #f4f7f1 55%,
+            #e6eee5 100%
         );
-        border: 1px solid #d4dde1;
+        border: 1px solid #d2dfd1;
         border-radius: 19px;
-        padding: 19px 20px;
+        padding: 20px;
         box-shadow:
-            0 9px 25px rgba(35,52,83,.075),
+            0 9px 25px rgba(35,65,45,.08),
             inset 0 1px 1px rgba(255,255,255,.95);
         min-height: 112px;
+        transition: transform .2s ease, box-shadow .2s ease;
+    }}
+
+    .glass-card:hover {{
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(35,65,45,.14);
     }}
 
     .glass-card .kicker {{
         font-size: 10px;
         letter-spacing: 1.3px;
-        color: #738199;
+        color: #718475;
         text-transform: uppercase;
         font-weight: 700;
     }}
 
     .glass-card .value {{
         font-family: Manrope, sans-serif;
-        font-size: 25px;
+        font-size: 24px;
         font-weight: 800;
-        color: #1b2945;
+        color: #254333;
         margin-top: 8px;
+        overflow-wrap: anywhere;
     }}
 
-    /* ==========================================
-       SECTION HEADINGS
-       ========================================== */
+    /* SECTION HEADINGS */
 
     .section-title {{
         font-family: Manrope, sans-serif;
         font-size: 22px;
         font-weight: 800;
-        color: #1c2944;
+        color: #254333;
         margin: 22px 0 5px;
     }}
 
     .section-note {{
-        color: #687789;
+        color: #718075;
         font-size: 13px;
         margin-bottom: 14px;
     }}
 
-    /* ==========================================
-       METALLIC WORKFLOW CARDS
-       ========================================== */
+    /* WORKFLOW CARDS */
 
     .step-card {{
         background: linear-gradient(
             145deg,
-            #ffffff 0%,
-            #f0f4f5 55%,
-            #e4eaed 100%
+            #ffffff,
+            #f0f5ee 60%,
+            #e4ede2
         );
-        border: 1px solid #d5dfe3;
-        border-radius: 16px;
+        border: 1px solid #d2dfd1;
+        border-radius: 17px;
         padding: 17px;
         height: 100%;
-        box-shadow:
-            0 7px 20px rgba(34,52,84,.07),
-            inset 0 1px 1px rgba(255,255,255,.95);
+        min-height: 145px;
+        box-shadow: 0 7px 20px rgba(34,65,45,.07);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }}
+
+    .step-card:hover {{
+        transform: translateY(-4px);
+        box-shadow: 0 12px 25px rgba(34,65,45,.13);
     }}
 
     .step-no {{
-        color: {accent};
+        color: #64896d;
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 1.5px;
@@ -409,7 +414,7 @@ def apply_style(page):
     .step-title {{
         font-family: Manrope, sans-serif;
         font-weight: 800;
-        color: #24314c;
+        color: #294735;
         font-size: 15px;
         margin: 7px 0;
     }}
@@ -417,76 +422,97 @@ def apply_style(page):
     .step-desc {{
         font-size: 12px;
         line-height: 1.5;
-        color: #687789;
+        color: #718075;
     }}
 
-    /* ==========================================
-       NOTICE AND METRICS
-       ========================================== */
+    /* NOTICE */
 
     .notice {{
-        background: #fff9e9;
-        border: 1px solid #f1dfae;
-        border-left: 5px solid #d8a83d;
+        background: #f5f7ec;
+        border: 1px solid #dce5c8;
+        border-left: 5px solid #8aab77;
         border-radius: 12px;
-        padding: 13px 16px;
-        color: #705722;
+        padding: 14px 17px;
+        color: #425d42;
         font-size: 12px;
+        line-height: 1.6;
     }}
+
+    /* STREAMLIT METRICS */
 
     div[data-testid="stMetric"] {{
-        background: linear-gradient(145deg,#ffffff,#edf2f4);
-        border: 1px solid #d5dfe3;
+        background: linear-gradient(145deg,#ffffff,#edf3eb);
+        border: 1px solid #d2dfd1;
         border-radius: 15px;
         padding: 13px;
-        box-shadow: 0 5px 16px rgba(35,52,83,.06);
+        box-shadow: 0 5px 16px rgba(35,65,45,.06);
     }}
 
-    /* ==========================================
-       BUTTONS
-       ========================================== */
+    /* BUTTONS */
 
-    .stButton>button {{
+    .stButton > button {{
         border-radius: 12px;
-        border: 0;
-        background: {info[3]};
-        color: white;
+        border: 1px solid #315b45;
+        background: linear-gradient(120deg,#244a36,#557d5d);
+        color: white !important;
         font-weight: 700;
         padding: .65rem 1rem;
         transition: transform .2s ease, box-shadow .2s ease;
     }}
 
-    .stButton>button:hover {{
+    .stButton > button:hover {{
         transform: translateY(-2px);
-        box-shadow: 0 7px 18px rgba(35,52,83,.18);
+        box-shadow: 0 8px 18px rgba(35,65,45,.2);
+        border-color: #6c9270;
     }}
 
-    .stDownloadButton>button {{
+    .stDownloadButton > button {{
         border-radius: 12px;
+        background: #e3eee1;
+        color: #294735;
+        border: 1px solid #bfd2bd;
+        font-weight: 700;
     }}
 
-    /* ==========================================
-       HEADINGS AND DATA TABLES
-       ========================================== */
+    /* SLIDERS AND INPUTS */
 
-    h2, h3 {{
-        font-family: Manrope, sans-serif;
-        color: #1c2944;
+    [data-testid="stSlider"] {{
+        padding: 5px 2px;
     }}
 
     [data-testid="stDataFrame"] {{
-        border: 1px solid #d5dfe3;
-        border-radius: 12px;
+        border: 1px solid #d2dfd1;
+        border-radius: 13px;
         overflow: hidden;
+    }}
+
+    h2, h3 {{
+        font-family: Manrope, sans-serif;
+        color: #254333;
+    }}
+
+    /* RESPONSIVE HERO */
+
+    @media (max-width: 750px) {{
+        .hero {{
+            padding: 25px;
+            flex-direction: column;
+            align-items: flex-start;
+        }}
+
+        .hero-image {{
+            width: 100%;
+            height: 160px;
+        }}
     }}
 
     </style>
     """, unsafe_allow_html=True)
 
 
-# ------------------------------------------------------------
+# ============================================================
 # REUSABLE FUNCTIONS
-# ------------------------------------------------------------
+# ============================================================
 
 def metric(label, value):
     st.markdown(
@@ -501,7 +527,7 @@ def metric(label, value):
 def picture(image, title, cmap="gray"):
     fig, ax = plt.subplots(figsize=(5, 3.7))
     ax.imshow(image, cmap=cmap)
-    ax.set_title(title, fontsize=11, pad=10)
+    ax.set_title(title, fontsize=11, pad=10, color="#294735")
     ax.axis("off")
     fig.tight_layout()
     st.pyplot(fig, use_container_width=True)
@@ -623,9 +649,9 @@ def section_heading(title, note=None):
         )
 
 
-# ------------------------------------------------------------
+# ============================================================
 # SIDEBAR NAVIGATION
-# ------------------------------------------------------------
+# ============================================================
 
 with st.sidebar:
 
@@ -650,13 +676,12 @@ with st.sidebar:
     st.markdown("---")
 
     st.markdown("**PROJECT**")
-
     st.caption("DSC4019 · Digital Image Processing")
     st.caption("CHEST X-RAY · NORMAL / PNEUMONIA")
 
     st.markdown("---")
 
-    st.caption("Upload an image on an analysis page to begin.")
+    st.caption("Upload an image to begin analysis.")
 
     uploaded = st.file_uploader(
         "Choose chest X-ray",
@@ -665,25 +690,30 @@ with st.sidebar:
 
     st.markdown("---")
 
-    st.caption(
-        "Academic prototype · Not for clinical diagnosis"
-    )
+    st.caption("Academic prototype · Not for clinical diagnosis")
 
 
-# ------------------------------------------------------------
+# ============================================================
 # PAGE HEADER
-# ------------------------------------------------------------
+# ============================================================
 
 apply_style(page)
 
 eyebrow, headline, description, gradient, banner_image = PAGE_INFO[page]
 
 st.markdown(
-    f'<div class="hero">'
-    f'<div class="hero-tag">{eyebrow}</div>'
-    f'<h1>{headline}</h1>'
-    f'<p>{description}</p>'
-    f'</div>',
+    f"""
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">{eyebrow}</div>
+            <h1>{headline}</h1>
+            <p>{description}</p>
+        </div>
+        <img class="hero-image"
+             src="{banner_image}"
+             alt="Medical imaging environment">
+    </div>
+    """,
     unsafe_allow_html=True
 )
 
@@ -693,9 +723,9 @@ img = (
 )
 
 
-# ------------------------------------------------------------
-# OVERVIEW
-# ------------------------------------------------------------
+# ============================================================
+# 1. OVERVIEW
+# ============================================================
 
 if page == "Overview":
 
@@ -734,7 +764,7 @@ if page == "Overview":
 
     section_heading(
         "The analysis pathway",
-        "Choose any module from the navigation panel. Each workspace has its own visual identity."
+        "Explore each stage using the navigation panel."
     )
 
     stages = [
@@ -758,52 +788,45 @@ if page == "Overview":
         ):
 
             with col:
-
                 st.markdown(
-                    f'<div class="step-card">'
-                    f'<div class="step-no">STAGE {number}</div>'
-                    f'<div class="step-title">{title}</div>'
-                    f'<div class="step-desc">{desc}</div>'
-                    f'</div>',
+                    f"""
+                    <div class="step-card">
+                        <div class="step-no">STAGE {number}</div>
+                        <div class="step-title">{title}</div>
+                        <div class="step-desc">{desc}</div>
+                    </div>
+                    """,
                     unsafe_allow_html=True
                 )
 
     st.markdown("")
 
     st.markdown(
-        '<div class="notice">'
-        '<b>Responsible-use note:</b> This is an academic image-processing '
-        'and machine-learning demonstration. It is not clinically validated '
-        'and must not be used for diagnosis or medical decisions.'
-        '</div>',
+        """
+        <div class="notice">
+        <b>Responsible-use note:</b> This is an academic image-processing
+        and machine-learning demonstration. It is not clinically validated
+        and must not be used for diagnosis or medical decisions.
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
-    st.markdown("")
 
-    st.image(
-        banner_image,
-        caption="Medical imaging environment",
-        use_container_width=True
-    )
-
-
-# ------------------------------------------------------------
-# IMAGE PROCESSING
-# ------------------------------------------------------------
+# ============================================================
+# 2. IMAGE PROCESSING
+# ============================================================
 
 elif page == "Image Processing":
 
     section_heading(
         "Pre-processing workspace",
-        "Upload an X-ray from the sidebar to compare the original image with prepared versions."
+        "Compare the original image with prepared versions."
     )
 
     if img is None:
 
-        st.info(
-            "Choose a chest X-ray using the upload control in the sidebar."
-        )
+        st.info("Choose a chest X-ray using the upload control in the sidebar.")
 
     else:
 
@@ -815,11 +838,7 @@ elif page == "Image Processing":
 
         normalized = resized.astype(np.float32) / 255.0
 
-        denoised = cv2.GaussianBlur(
-            resized,
-            (5, 5),
-            0
-        )
+        denoised = cv2.GaussianBlur(resized, (5, 5), 0)
 
         enhanced = cv2.createCLAHE(
             clipLimit=2.0,
@@ -833,7 +852,6 @@ elif page == "Image Processing":
             [img, resized, enhanced],
             ["Original grayscale", "Resized · 224 × 224", "Denoised + CLAHE"]
         ):
-
             with col:
                 picture(arr, title)
 
@@ -844,17 +862,17 @@ elif page == "Image Processing":
             [
                 ("Image width", f"{img.shape[1]} px"),
                 ("Image height", f"{img.shape[0]} px"),
-                ("Normalized range", f"{normalized.min():.2f} – {normalized.max():.2f}")
+                ("Normalized range",
+                 f"{normalized.min():.2f} – {normalized.max():.2f}")
             ]
         ):
-
             with col:
                 metric(label, value)
 
 
-# ------------------------------------------------------------
-# ENHANCEMENT
-# ------------------------------------------------------------
+# ============================================================
+# 3. ENHANCEMENT
+# ============================================================
 
 elif page == "Enhancement":
 
@@ -865,9 +883,7 @@ elif page == "Enhancement":
 
     if img is None:
 
-        st.info(
-            "Choose a chest X-ray using the upload control in the sidebar."
-        )
+        st.info("Choose a chest X-ray using the upload control in the sidebar.")
 
     else:
 
@@ -885,21 +901,8 @@ elif page == "Enhancement":
 
         fig, ax = plt.subplots(figsize=(9, 2.8))
 
-        ax.hist(
-            a.ravel(),
-            256,
-            (0, 256),
-            alpha=.55,
-            label="Original"
-        )
-
-        ax.hist(
-            equalized.ravel(),
-            256,
-            (0, 256),
-            alpha=.55,
-            label="Equalized"
-        )
+        ax.hist(a.ravel(), 256, (0, 256), alpha=.55, label="Original")
+        ax.hist(equalized.ravel(), 256, (0, 256), alpha=.55, label="Equalized")
 
         ax.set_xlabel("Pixel intensity")
         ax.set_ylabel("Frequency")
@@ -924,7 +927,6 @@ elif page == "Enhancement":
             filtered,
             ["Original", "Mean filter", "Gaussian filter", "Median filter"]
         ):
-
             with col:
                 picture(arr, title)
 
@@ -951,14 +953,13 @@ elif page == "Enhancement":
             [a, sharpened, unsharp],
             ["Original", "Laplacian sharpening", "Unsharp masking"]
         ):
-
             with col:
                 picture(arr, title)
 
 
-# ------------------------------------------------------------
-# FREQUENCY LAB
-# ------------------------------------------------------------
+# ============================================================
+# 4. FREQUENCY LAB
+# ============================================================
 
 elif page == "Frequency Lab":
 
@@ -969,9 +970,7 @@ elif page == "Frequency Lab":
 
     if img is None:
 
-        st.info(
-            "Choose a chest X-ray using the upload control in the sidebar."
-        )
+        st.info("Choose a chest X-ray using the upload control in the sidebar.")
 
     else:
 
@@ -992,7 +991,6 @@ elif page == "Frequency Lab":
         spectrum = 20 * np.log(magnitude + 1)
 
         rows, cols = a.shape
-
         cy, cx = rows // 2, cols // 2
 
         radius = st.slider(
@@ -1002,18 +1000,9 @@ elif page == "Frequency Lab":
             30
         )
 
-        low_mask = np.zeros(
-            (rows, cols),
-            np.float32
-        )
+        low_mask = np.zeros((rows, cols), np.float32)
 
-        cv2.circle(
-            low_mask,
-            (cx, cy),
-            radius,
-            1,
-            -1
-        )
+        cv2.circle(low_mask, (cx, cy), radius, 1, -1)
 
         def inverse(mask):
 
@@ -1026,11 +1015,7 @@ elif page == "Frequency Lab":
                 flags=cv2.DFT_SCALE | cv2.DFT_REAL_OUTPUT
             )
 
-            return np.clip(
-                restored,
-                0,
-                255
-            ).astype(np.uint8)
+            return np.clip(restored, 0, 255).astype(np.uint8)
 
         low = inverse(low_mask)
         high = inverse(1 - low_mask)
@@ -1038,23 +1023,16 @@ elif page == "Frequency Lab":
         cols = st.columns(2)
 
         with cols[0]:
-
             picture(a, "Original X-ray")
             picture(low, "Low-pass result")
 
         with cols[1]:
-
             picture(spectrum, "Fourier magnitude spectrum")
             picture(high, "High-pass result")
 
         section_heading("JPEG compression experiment")
 
-        quality = st.slider(
-            "JPEG quality",
-            10,
-            100,
-            70
-        )
+        quality = st.slider("JPEG quality", 10, 100, 70)
 
         ok, encoded = cv2.imencode(
             ".jpg",
@@ -1064,10 +1042,7 @@ elif page == "Frequency Lab":
 
         if ok:
 
-            decoded = cv2.imdecode(
-                encoded,
-                cv2.IMREAD_GRAYSCALE
-            )
+            decoded = cv2.imdecode(encoded, cv2.IMREAD_GRAYSCALE)
 
             mse = float(
                 np.mean(
@@ -1083,10 +1058,7 @@ elif page == "Frequency Lab":
 
             ratio = a.nbytes / len(encoded)
 
-            picture(
-                decoded,
-                f"Compressed image · quality {quality}"
-            )
+            picture(decoded, f"Compressed image · quality {quality}")
 
             cols = st.columns(3)
 
@@ -1094,21 +1066,15 @@ elif page == "Frequency Lab":
                 metric("MSE", f"{mse:.3f}")
 
             with cols[1]:
-                metric(
-                    "PSNR",
-                    "∞" if np.isinf(psnr) else f"{psnr:.2f} dB"
-                )
+                metric("PSNR", "∞" if np.isinf(psnr) else f"{psnr:.2f} dB")
 
             with cols[2]:
-                metric(
-                    "Compression ratio",
-                    f"{ratio:.2f}:1"
-                )
+                metric("Compression ratio", f"{ratio:.2f}:1")
 
 
-# ------------------------------------------------------------
-# SEGMENTATION
-# ------------------------------------------------------------
+# ============================================================
+# 5. SEGMENTATION
+# ============================================================
 
 elif page == "Segmentation":
 
@@ -1119,9 +1085,7 @@ elif page == "Segmentation":
 
     if img is None:
 
-        st.info(
-            "Choose a chest X-ray using the upload control in the sidebar."
-        )
+        st.info("Choose a chest X-ray using the upload control in the sidebar.")
 
     else:
 
@@ -1145,9 +1109,7 @@ elif page == "Segmentation":
 
         edges = cv2.Canny(a, 50, 150)
 
-        st.caption(
-            f"Otsu threshold value: {threshold:.0f}"
-        )
+        st.caption(f"Otsu threshold value: {threshold:.0f}")
 
         cols = st.columns(3)
 
@@ -1156,7 +1118,6 @@ elif page == "Segmentation":
             [a, otsu, adaptive],
             ["Original", "Otsu threshold", "Adaptive threshold"]
         ):
-
             with col:
                 picture(arr, title)
 
@@ -1168,10 +1129,7 @@ elif page == "Segmentation":
             value=3
         )
 
-        kernel = np.ones(
-            (kernel_size, kernel_size),
-            np.uint8
-        )
+        kernel = np.ones((kernel_size, kernel_size), np.uint8)
 
         operations = [
             otsu,
@@ -1188,7 +1146,6 @@ elif page == "Segmentation":
             operations,
             ["Binary", "Erosion", "Dilation", "Opening", "Closing"]
         ):
-
             with col:
                 picture(arr, title)
 
@@ -1198,10 +1155,7 @@ elif page == "Segmentation":
             cv2.CHAIN_APPROX_SIMPLE
         )
 
-        colour = cv2.cvtColor(
-            a,
-            cv2.COLOR_GRAY2BGR
-        )
+        colour = cv2.cvtColor(a, cv2.COLOR_GRAY2BGR)
 
         cv2.drawContours(
             colour,
@@ -1211,9 +1165,7 @@ elif page == "Segmentation":
             1
         )
 
-        st.caption(
-            f"External contours detected: {len(contours)}"
-        )
+        st.caption(f"External contours detected: {len(contours)}")
 
         picture(
             cv2.cvtColor(colour, cv2.COLOR_BGR2RGB),
@@ -1222,9 +1174,9 @@ elif page == "Segmentation":
         )
 
 
-# ------------------------------------------------------------
-# FEATURE STUDIO
-# ------------------------------------------------------------
+# ============================================================
+# 6. FEATURE STUDIO
+# ============================================================
 
 elif page == "Feature Studio":
 
@@ -1235,9 +1187,7 @@ elif page == "Feature Studio":
 
     if img is None:
 
-        st.info(
-            "Choose a chest X-ray using the upload control in the sidebar."
-        )
+        st.info("Choose a chest X-ray using the upload control in the sidebar.")
 
     else:
 
@@ -1265,11 +1215,7 @@ elif page == "Feature Studio":
 
         fig, ax = plt.subplots(figsize=(10, 4))
 
-        ax.bar(
-            frame["Feature"],
-            frame["Value"]
-        )
-
+        ax.bar(frame["Feature"], frame["Value"])
         ax.set_ylabel("Feature value")
         ax.tick_params(axis="x", rotation=65)
 
@@ -1286,9 +1232,9 @@ elif page == "Feature Studio":
         )
 
 
-# ------------------------------------------------------------
-# AI CLASSIFICATION
-# ------------------------------------------------------------
+# ============================================================
+# 7. AI CLASSIFICATION
+# ============================================================
 
 elif page == "AI Classification":
 
@@ -1299,9 +1245,7 @@ elif page == "AI Classification":
 
     if img is None:
 
-        st.info(
-            "Choose a chest X-ray using the upload control in the sidebar."
-        )
+        st.info("Choose a chest X-ray using the upload control in the sidebar.")
 
     else:
 
@@ -1310,8 +1254,11 @@ elif page == "AI Classification":
         if not MODEL.exists():
 
             st.error(
-                f"Saved model not found. Expected one of: "
-                f"{', '.join(str(p.relative_to(ROOT)) for p in MODEL_CANDIDATES)}"
+                "Saved model not found. Expected one of: "
+                + ", ".join(
+                    str(p.relative_to(ROOT))
+                    for p in MODEL_CANDIDATES
+                )
             )
 
             st.info(
@@ -1328,9 +1275,7 @@ elif page == "AI Classification":
 
                 bundle = joblib.load(MODEL)
 
-                feature_row = pd.DataFrame([
-                    features(img)
-                ])
+                feature_row = pd.DataFrame([features(img)])
 
                 columns = bundle.get(
                     "feature_columns",
@@ -1349,9 +1294,7 @@ elif page == "AI Classification":
                         "The saved model bundle does not contain a 'model' or 'classifier' object."
                     )
 
-                prediction = int(
-                    classifier.predict(feature_row)[0]
-                )
+                prediction = int(classifier.predict(feature_row)[0])
 
                 label_map = bundle.get(
                     "label_map",
@@ -1366,22 +1309,17 @@ elif page == "AI Classification":
                     )
 
                 else:
-
                     name = str(prediction)
 
                 st.markdown("### Classification output")
 
                 if str(name).upper() == "PNEUMONIA":
 
-                    st.warning(
-                        "Model output: PNEUMONIA class"
-                    )
+                    st.warning("Model output: PNEUMONIA class")
 
                 else:
 
-                    st.success(
-                        f"Model output: {name}"
-                    )
+                    st.success(f"Model output: {name}")
 
                 c1, c2 = st.columns(2)
 
@@ -1399,9 +1337,7 @@ elif page == "AI Classification":
 
                 if hasattr(classifier, "predict_proba"):
 
-                    probabilities = classifier.predict_proba(
-                        feature_row
-                    )[0]
+                    probabilities = classifier.predict_proba(feature_row)[0]
 
                     classes = getattr(
                         classifier,
@@ -1438,14 +1374,12 @@ elif page == "AI Classification":
 
             except Exception as error:
 
-                st.error(
-                    f"Classification failed: {error}"
-                )
+                st.error(f"Classification failed: {error}")
 
 
-# ------------------------------------------------------------
-# MODEL EVALUATION
-# ------------------------------------------------------------
+# ============================================================
+# 8. MODEL EVALUATION
+# ============================================================
 
 elif page == "Model Evaluation":
 
@@ -1454,13 +1388,8 @@ elif page == "Model Evaluation":
         "View saved validation comparisons, final test metrics and model performance plots."
     )
 
-    comparison = csv_result(
-        "validation_model_comparison.csv"
-    )
-
-    final_metrics = csv_result(
-        "final_test_metrics.csv"
-    )
+    comparison = csv_result("validation_model_comparison.csv")
+    final_metrics = csv_result("final_test_metrics.csv")
 
     if comparison is not None:
 
@@ -1532,9 +1461,9 @@ elif page == "Model Evaluation":
         )
 
 
-# ------------------------------------------------------------
-# DATASET EXPLORER
-# ------------------------------------------------------------
+# ============================================================
+# 9. DATASET EXPLORER
+# ============================================================
 
 elif page == "Dataset Explorer":
 
@@ -1543,13 +1472,8 @@ elif page == "Dataset Explorer":
         "Explore the generated feature table and project summary files."
     )
 
-    data = csv_result(
-        "chest_xray_dataset_features.csv"
-    )
-
-    summary = csv_result(
-        "project_summary.csv"
-    )
+    data = csv_result("chest_xray_dataset_features.csv")
+    summary = csv_result("project_summary.csv")
 
     if data is not None:
 
@@ -1574,14 +1498,12 @@ elif page == "Dataset Explorer":
             c1, c2 = st.columns([1, 1.3])
 
             with c1:
-
                 st.dataframe(
                     distribution,
                     use_container_width=True
                 )
 
             with c2:
-
                 st.bar_chart(distribution)
 
         st.download_button(
@@ -1608,13 +1530,27 @@ elif page == "Dataset Explorer":
         )
 
 
-# ------------------------------------------------------------
+# ============================================================
 # FOOTER
-# ------------------------------------------------------------
+# ============================================================
 
 st.markdown("---")
 
-st.caption(
-    "X-Ray Intelligence · DSC4019 Digital Image Processing · "
-    "Educational prototype only — not a clinical diagnostic system."
+st.markdown(
+    """
+    <div style="
+        text-align:center;
+        padding:12px;
+        color:#718075;
+        font-size:11px;
+        letter-spacing:.5px;
+    ">
+        ✚ X-RAY INTELLIGENCE
+        <br>
+        DSC4019 DIGITAL IMAGE PROCESSING
+        <br>
+        Educational prototype only — not a clinical diagnostic system.
+    </div>
+    """,
+    unsafe_allow_html=True
 )
